@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>웅진북클럽</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background-color: #d6ece1;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 480px;
+    padding: 60px 24px 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* 프로필 */
+  .profile-icon {
+    width: 88px;
+    height: 88px;
+    background: #fff;
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  }
+
+  .profile-icon img {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+  }
+
+  .profile-emoji {
+    font-size: 48px;
+    line-height: 1;
+  }
+
+  .profile-name {
+    font-size: 22px;
+    font-weight: 900;
+    color: #1a1a1a;
+    margin-bottom: 6px;
+  }
+
+  .profile-desc {
+    font-size: 14px;
+    color: #444;
+    margin-bottom: 36px;
+    text-align: center;
+    line-height: 1.6;
+  }
+
+  /* 링크 버튼들 */
+  .links {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 36px;
+  }
+
+  .link-btn {
+    display: block;
+    width: 100%;
+    background: #fff;
+    border-radius: 16px;
+    padding: 20px 24px;
+    text-align: center;
+    text-decoration: none;
+    color: #1a1a1a;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.5;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+
+  .link-btn:active {
+    transform: scale(0.97);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  }
+
+  /* 번호 박스 */
+  .code-section {
+    width: 100%;
+    background: #fff;
+    border-radius: 20px;
+    padding: 24px 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+
+  .code-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #4caf50;
+    letter-spacing: 0.06em;
+    margin-bottom: 8px;
+    text-align: center;
+  }
+
+  .code-number {
+    font-size: 40px;
+    font-weight: 900;
+    color: #1a1a1a;
+    text-align: center;
+    letter-spacing: 0.06em;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .code-desc {
+    font-size: 12px;
+    color: #888;
+    text-align: center;
+    margin-bottom: 16px;
+    line-height: 1.6;
+  }
+
+  .copy-btn {
+    width: 100%;
+    padding: 14px;
+    background: #1a1a1a;
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .copy-btn:active { transform: scale(0.97); }
+  .copy-btn.copied { background: #2e7d32; }
+
+  .notice {
+    margin-top: 12px;
+    font-size: 11px;
+    color: #999;
+    text-align: center;
+    line-height: 1.7;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- 프로필 -->
+  <div class="profile-icon">
+    <span class="profile-emoji">📚</span>
+  </div>
+  <div class="profile-name">웅진북클럽</div>
+  <div class="profile-desc">세상에서 제일 큰 도서관 웅진북클럽📖</div>
+
+  <!-- 링크 버튼 3개 -->
+  <div class="links">
+    <a class="link-btn" href="https://m.wjthinkbig.com/event/m/773/offline.do?pt=sales&bu=M" target="_blank">
+      이번 달 특별 혜택 확인하고<br>상담 신청 하기❤️
+    </a>
+    <a class="link-btn" href="https://m.youtube.com/watch?v=1NeJCdzX4AA" target="_blank">
+      세상에서 가장 큰 도서관? 독서 흥미 끌어올리는🆙
+    </a>
+    <a class="link-btn" href="https://m.youtube.com/watch?v=flUpHcRI2ok" target="_blank">
+      AI 시대, 우리 아이 교육법은?<br>세월이 지나도 변하지 않는 웅진씽크빅의 공부 철학!✨
+    </a>
+  </div>
+
+  <!-- 추천 교사 번호 -->
+  <div class="code-section">
+    <div class="code-title">📌 추천 교사 번호</div>
+    <span class="code-number" id="code">13953164</span>
+    <div class="code-desc">상담 신청 시 아래 번호를<br>"추천 교사 번호" 칸에 입력해주세요</div>
+    <button class="copy-btn" id="copyBtn" onclick="copyCode()">
+      <span id="copyIcon">📋</span>
+      <span id="copyText">번호 복사하기</span>
+    </button>
+    <div class="notice">복사 후 상담 신청 페이지에서 붙여넣기 해주세요</div>
+  </div>
+
+</div>
+
+<script>
+function copyCode() {
+  const code = document.getElementById('code').innerText;
+  navigator.clipboard.writeText(code).then(() => {
+    const btn = document.getElementById('copyBtn');
+    document.getElementById('copyIcon').innerText = '✅';
+    document.getElementById('copyText').innerText = '복사 완료!';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.classList.remove('copied');
+      document.getElementById('copyIcon').innerText = '📋';
+      document.getElementById('copyText').innerText = '번호 복사하기';
+    }, 2500);
+  });
+}
+</script>
+</body>
+</html>
